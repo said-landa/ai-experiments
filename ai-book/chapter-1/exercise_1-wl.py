@@ -45,8 +45,15 @@ learningRate = 1.0
 i = 1 #Start with index 1, converges a little faster than starting at index 0.
 perceptron_score = np.dot(training_inputs[i], weights) #dot product
 
-# print(perceptron_score, labels[i])
-print(training_inputs[i]*learningRate)
-weights = weights + learningRate*training_inputs[i]
+# print(perceptron_score, labels[i]) 
+weights = weights + learningRate*training_inputs[i] #positive weights go more positive, and negative weights go more negative!
+print(weights)
+# print(weights[:16].reshape(4,4)) #This looks like the second training example. Not the first.
+
+i += 1
+perceptron_score = np.dot([training_inputs[i]], weights) #Compute perceptron output
+# print(perceptron_score, labels[i]) #it outputs seven, but we want it negative for the J
+weights = weights - learningRate*training_inputs[i] 
+print(weights)
 
 # plt.show()
