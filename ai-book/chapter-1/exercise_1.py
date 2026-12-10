@@ -1,3 +1,5 @@
+#Ts vs Js: step through manually
+
 import numpy as np #does the math
 import matplotlib.pyplot as plt #let's us see the letters
 
@@ -28,9 +30,9 @@ examples = np.array([ #code the examples manually
     ]
 ])
 
-fig = plt.figure(0, (6,6)) # creates figure number 0 with a size of 6 by 6 inches
+fig = plt.figure(0, (6,6)) # creates figure number 0 with a size of 6 by 6 inches--for matplotlib
 for i in range(len(examples)): #loops through the 4 examples
-    fig.add_subplot(2, 2, i + 1) #selects a panel ina 2-row, 2-column layout. Matplotlib numbers the panels starting at 1, so i + 1 converts the python index to the panel number.
+    fig.add_subplot(2, 2, i + 1) #selects a panel in a 2-row, 2-column layout. Matplotlib numbers the panels starting at 1, so i + 1 converts the python index to the panel number.
     plt.imshow(examples[i]) #draws that example in the selected panel, turning each +1 or -1 into a coloured square.
 
 labels = np.array([1, 1, -1, -1]) #T's should output positive values, and J's negative values.
@@ -66,5 +68,4 @@ for i in range(4):
     perceptron_score = np.dot(training_inputs[i], weights)
     print(perceptron_score) #perceptron goes again through all training examples, and correctly matches them. It has learned!
 
-
-# plt.show()
+plt.show()
