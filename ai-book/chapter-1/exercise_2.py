@@ -43,6 +43,6 @@ learningRate = 1.0
 for i in range(1,10): #10 epochs/iterations--why do you think 10 is enough?
     perceptron_score = np.dot(training_inputs[i%len(labels)], weights)
     if perceptron_score <= 0 and labels[i%len(labels)] > 0:
-        print(f"output is {yhat} but we want it to be {y[i%len(y)]}, updating weights.")
+        print(f"output is {perceptron_score} but we want it to be {labels[i%len(labels)]}, updating weights.")
         weights = weights + learningRate*training_inputs[i*len(y)]
 
